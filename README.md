@@ -1,6 +1,6 @@
 # DeshPulse 🇮🇳
 
-**Fresh India news, in plain English.** DeshPulse gathers fresh India headlines and short feed notes, ranks them with an editable profile, and keeps publisher credits beside every story.
+**Fresh India news, made easier to scan.** DeshPulse gathers fresh India headlines and source notes when available, ranks them with an editable profile, and keeps publisher credits beside every story.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-dashboard-3178C6?logo=typescript&logoColor=white)
