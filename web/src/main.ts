@@ -33,7 +33,7 @@ app.innerHTML = `<a class="skip" href="#stories">Skip to briefing</a>
       </section>
       <section class="how"><div class="eyebrow">DESIGNED TO BE CLEAR</div><div class="how-grid"><div><span class="step-no">01</span><h3>Fresh throughout the day</h3><p>Public feeds are checked every six hours. Use Refresh latest news to load the newest published briefing.</p></div><div><span class="step-no">02</span><h3>Plain English at a glance</h3><p>Short source notes use everyday wording where possible and keep the original publisher one click away.</p></div><div><span class="step-no">03</span><h3>See how stories were picked</h3><p>Each story shows its topic, region, score, and the terms that matched the open profile.</p></div></div></section>
     </main>
-    <footer><a class="wordmark footer-mark" href="#"><span class="sun-mark" aria-hidden="true">✳</span>Desh<span class="pulse-word">Pulse</span></a><span>GDELT coverage metadata · PIB releases · publisher links</span><a href="https://github.com/praveendesk003-debug/deshpulse">Code, profiles & contribution guide ↗</a></footer>
+    <footer><a class="wordmark footer-mark" href="#"><span class="sun-mark" aria-hidden="true">✳</span>Desh<span class="pulse-word">Pulse</span></a><span>GDELT coverage metadata · publisher links</span><a href="https://github.com/praveendesk003-debug/deshpulse">Code, profiles & contribution guide ↗</a></footer>
   </div>`;
 
 const escapeHTML = (value: unknown): string => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]!));

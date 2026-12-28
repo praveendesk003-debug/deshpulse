@@ -6,13 +6,14 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 import json
 import re
+import time
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
-USER_AGENT = "DeshPulse/0.1 (+https://github.com/praveendesk003-debug/deshpulse)"
+USER_AGENT = "DeshPulse/0.2 (+https://github.com/praveendesk003-debug/deshpulse)"
 MAX_FEED_BYTES = 5_000_000
 TRACKING_KEYS = {"fbclid", "gclid", "mc_cid", "mc_eid"}
 
@@ -160,13 +161,19 @@ def fetch_gdelt(source: dict[str, Any], timeout: float = 20.0) -> list[dict[str,
         "https://api.gdeltproject.org/api/v2/doc/doc?" + urlencode(params),
         headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
     )
-    try:
-        with urlopen(request, timeout=timeout) as response:
-            payload = response.read(MAX_FEED_BYTES + 1)
-    except HTTPError as exc:
-        raise FeedError(f"HTTP {exc.code} from GDELT") from exc
-    except (URLError, TimeoutError, OSError) as exc:
-        raise FeedError(f"Could not fetch GDELT: {exc}") from exc
+    for attempt in range(4):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                payload = response.read(MAX_FEED_BYTES + 1)
+            break
+        except HTTPError as exc:
+            if exc.code != 429 or attempt == 3:
+                raise FeedError(f"HTTP {exc.code} from GDELT") from exc
+            header = exc.headers.get("Retry-After", "") if exc.headers else ""
+            delay = min(60, int(header)) if header.isdigit() else 10 * (attempt + 1)
+            time.sleep(delay)
+        except (URLError, TimeoutError, OSError) as exc:
+            raise FeedError(f"Could not fetch GDELT: {exc}") from exc
     if len(payload) > MAX_FEED_BYTES:
         raise FeedError("GDELT response exceeded 5 MB.")
     try:

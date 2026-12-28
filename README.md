@@ -12,7 +12,7 @@
 ## What it does
 
 - Checks public sources every six hours for stories from the last 24 hours.
-- Combines India coverage metadata from GDELT with official Press Information Bureau releases.
+- Uses open GDELT India coverage metadata to find current headlines and publisher links.
 - Ranks stories against an editable JSON profile and shows why each one appeared.
 - Keeps short source notes concise and swaps a few formal phrases for everyday words. It does not invent story details.
 - Publishes current JSON to the dashboard, where each story links to its publisher.
@@ -21,7 +21,6 @@
 ~~~mermaid
 flowchart LR
   A[GDELT India metadata] --> C[Collect and deduplicate]
-  B[PIB releases] --> C
   P[Editorial profile] --> D[Rank and balance]
   C --> D --> E[Plain English notes + source links]
   E --> F[Live dashboard]
@@ -50,7 +49,7 @@ To preview the site locally, run **npm install && npm run dev** from web/. The *
 
 ## Customize the sources and profile
 
-data/feeds.india.json contains the GDELT query and the PIB RSS feed. Add a source only after checking its feed and reuse terms. RSS sources can include name, url, region, topics, and weight. A GDELT source uses type set to gdelt, a query, and optional timespan and max_records.
+data/feeds.india.json contains the GDELT query. Add a source only after checking its feed and reuse terms. RSS sources can include name, url, region, topics, and weight. A GDELT source uses type set to gdelt, a query, and optional timespan and max_records.
 
 profiles/india-public-interest.json controls topics, keywords, exclusions, score threshold, and per-topic limits. Edit the profile to change what the briefing highlights.
 
@@ -64,7 +63,7 @@ deshpulse run \
   --markdown out/briefing.md
 ~~~
 
-GDELT returns article metadata and publisher URLs, not article text. DeshPulse includes a visible GDELT attribution and a link to each original publisher. GDELT permits dataset redistribution when its project is cited and linked in the [GDELT terms](https://www.gdeltproject.org/about.html#termsofuse). PIB's [copyright policy](https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx?lang=1&reg=3+) permits reproduction of material featured on PIB with prominent source acknowledgement, but excludes third-party material. DeshPulse uses the official PIB feed and displays its source name.
+GDELT returns article metadata and publisher URLs, not article text. DeshPulse includes visible GDELT attribution and a link to each publisher. The [GDELT terms](https://www.gdeltproject.org/about.html#termsofuse) allow dataset reuse and redistribution when the project is cited and linked. The article pages remain with their original publishers.
 
 ## Go workflow summary
 

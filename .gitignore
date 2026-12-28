@@ -6,5 +6,5 @@ __pycache__/
 web/node_modules/
 web/dist/
 out/
-briefing.json
-briefing.md
+/briefing.json
+/briefing.md

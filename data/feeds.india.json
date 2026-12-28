@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "description": "Public English coverage from GDELT India metadata and official PIB releases.",
+  "description": "Current English-language India coverage metadata from the GDELT project.",
   "sources": [
     {
       "name": "GDELT — India English coverage",
@@ -11,13 +11,6 @@
       "max_records": 200,
       "timespan": "24h",
       "weight": 0.8
-    },
-    {
-      "name": "Press Information Bureau — India",
-      "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
-      "region": "National",
-      "topics": [],
-      "weight": 0.9
     }
   ]
 }
