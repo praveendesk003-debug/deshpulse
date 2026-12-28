@@ -21,7 +21,7 @@ app.innerHTML = `<a class="skip" href="#stories">Skip to briefing</a>
     <header class="topbar"><a class="wordmark" href="#" aria-label="DeshPulse home"><span class="sun-mark" aria-hidden="true">✳</span><span>Desh<span class="pulse-word">Pulse</span></span></a><div class="edition"><span class="edition-dot"></span> INDIA · ENGLISH EDITION</div><a class="repo-link" href="https://github.com/praveendesk003-debug/deshpulse">Open source <span aria-hidden="true">↗</span></a></header>
     <main>
       <section class="intro"><div class="intro-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="sun-core">D</span></div>
-        <div class="intro-copy"><div class="eyebrow">THE COUNTRY, IN CONTEXT</div><h1>A wider view<br />of <em>India.</em></h1><p>Fresh public-interest headlines and short feed notes, with publisher credits and links to the original stories. The briefing refreshes every six hours.</p>
+        <div class="intro-copy"><div class="eyebrow">THE COUNTRY, IN CONTEXT</div><h1>A wider view<br />of <em>India.</em></h1><p>Fresh public-interest headlines, with short source notes when available and publisher credits on every story. The briefing refreshes every six hours.</p>
           <div class="intro-actions"><button id="refresh-button" class="primary-action" type="button">↻ &nbsp; Refresh latest news</button><label class="text-action file-action" for="briefing-file">Load a briefing file <span aria-hidden="true">↗</span></label><input id="briefing-file" type="file" accept="application/json,.json" /></div>
           <p class="privacy-note"><span aria-hidden="true">◉</span> News is ranked by your open profile. Check each publisher link for full context.</p>
         </div>
@@ -31,7 +31,7 @@ app.innerHTML = `<a class="skip" href="#stories">Skip to briefing</a>
         <div id="message" class="message" role="status" hidden></div>
         <div id="story-list" class="story-grid"><div class="loading-card">Preparing the board…</div></div>
       </section>
-      <section class="how"><div class="eyebrow">DESIGNED TO BE CLEAR</div><div class="how-grid"><div><span class="step-no">01</span><h3>Fresh throughout the day</h3><p>Public feeds are checked every six hours. Use Refresh latest news to load the newest published briefing.</p></div><div><span class="step-no">02</span><h3>Plain English at a glance</h3><p>Short source notes use everyday wording where possible and keep the original publisher one click away.</p></div><div><span class="step-no">03</span><h3>See how stories were picked</h3><p>Each story shows its topic, region, score, and the terms that matched the open profile.</p></div></div></section>
+      <section class="how"><div class="eyebrow">DESIGNED TO BE CLEAR</div><div class="how-grid"><div><span class="step-no">01</span><h3>Fresh throughout the day</h3><p>Public feeds are checked every six hours. Use Refresh latest news to load the newest published briefing.</p></div><div><span class="step-no">02</span><h3>Clear at a glance</h3><p>Short source notes use everyday wording where available, while each headline keeps its publisher credit and story link.</p></div><div><span class="step-no">03</span><h3>See how stories were picked</h3><p>Each story shows its topic, region, score, and the terms that matched the open profile.</p></div></div></section>
     </main>
     <footer><a class="wordmark footer-mark" href="#"><span class="sun-mark" aria-hidden="true">✳</span>Desh<span class="pulse-word">Pulse</span></a><span>India news RSS · publisher credits</span><a href="https://github.com/praveendesk003-debug/deshpulse">Code, profiles & contribution guide ↗</a></footer>
   </div>`;
@@ -69,7 +69,7 @@ function render() {
     const title = escapeHTML(item.title);
     return `<article class="story-card"><div class="story-top"><span class="story-index">${String(index+1).padStart(2,"0")}</span><div class="story-tags"><span class="topic-tag">${escapeHTML(item.topic)}</span><span class="region-tag">${escapeHTML(item.region)}</span></div><div class="score"><strong>${score}</strong><span> / 100</span></div></div>
       <h3><a href="${url}" target="_blank" rel="noreferrer">${title} <span aria-hidden="true">↗</span></a></h3>
-      <p class="summary"><span class="summary-label">${item.summary ? "SHORT SOURCE NOTE" : "QUICK CONTEXT"}</span>${escapeHTML(item.summary || "This is a publisher headline. Open the source for the full report.")}</p>
+      <p class="summary"><span class="summary-label">${item.summary ? "SHORT SOURCE NOTE" : "HEADLINE ONLY"}</span>${escapeHTML(item.summary || "Open the source for the full report.")}</p>
       <details><summary>Why this surfaced <span aria-hidden="true">＋</span></summary><ul>${item.reasons.map(reason=>`<li>${escapeHTML(reason)}</li>`).join("")}</ul>${item.also_reported_by?.length?`<p class="also-seen">Also seen in ${escapeHTML(item.also_reported_by.join(", "))}</p>`:""}</details>
       <div class="story-foot"><span class="publisher"><i></i>${escapeHTML(item.source)}</span><span>${escapeHTML(dateLabel(item.published_at, item.date_kind))}</span></div></article>`;
   }).join("");
