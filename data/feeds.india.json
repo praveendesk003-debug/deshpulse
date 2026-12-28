@@ -1,20 +1,23 @@
 {
   "language": "en",
-  "description": "Starter public RSS feeds. Review publisher terms and customize this list.",
+  "description": "Public English coverage from GDELT India metadata and official PIB releases.",
   "sources": [
     {
-      "name": "The Indian Express — India",
-      "url": "https://indianexpress.com/section/india/feed/",
-      "region": "National",
-      "topics": ["Governance", "Society"],
-      "weight": 1.0
+      "name": "GDELT — India English coverage",
+      "type": "gdelt",
+      "query": "(India OR Indian OR Delhi OR Mumbai OR Bengaluru OR Chennai OR Kolkata OR Hyderabad OR Kashmir OR Kerala OR Punjab OR Gujarat OR Maharashtra OR Rajasthan OR Telangana OR Karnataka OR Bihar OR Assam OR Odisha OR ISRO OR RBI OR Parliament OR Supreme Court) sourcecountry:India sourcelang:English",
+      "region": "Across India",
+      "topics": [],
+      "max_records": 200,
+      "timespan": "24h",
+      "weight": 0.8
     },
     {
-      "name": "The Hindu — National",
-      "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+      "name": "Press Information Bureau — India",
+      "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
       "region": "National",
-      "topics": ["Governance", "Society"],
-      "weight": 1.0
+      "topics": [],
+      "weight": 0.9
     }
   ]
 }

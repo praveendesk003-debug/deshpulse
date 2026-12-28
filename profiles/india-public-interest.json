@@ -3,7 +3,7 @@
   "name": "India Public Interest",
   "description": "A balanced English briefing across governance, the economy, climate, cities, science, and technology.",
   "min_score": 18,
-  "per_topic_limit": 6,
+  "per_topic_limit": 30,
   "exclude_phrases": ["horoscope", "celebrity birthday", "sponsored post"],
   "topics": {
     "Governance": [

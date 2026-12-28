@@ -53,7 +53,7 @@ def rank_item(item: dict[str, Any], profile: dict[str, Any], now: datetime | Non
             points += 2
             matches.append(name)
         topic_points.append((points, name, matches))
-    if topic_points:
+    if topic_points and max(row[0] for row in topic_points) > 0:
         best_points, topic, matches = max(topic_points, key=lambda row: (row[0], row[1]))
     else:
         best_points, topic, matches = 0, "Across India", []
