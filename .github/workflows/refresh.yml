@@ -1,6 +1,13 @@
 name: Refresh public briefing
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh.yml"
+      - "data/feeds.india.json"
+      - "deshpulse/**"
+      - "profiles/**"
   schedule:
     - cron: "13 */6 * * *"
   workflow_dispatch:
