@@ -134,10 +134,14 @@ def parse_feed(xml_bytes: bytes, source: dict[str, Any]) -> list[dict[str, Any]]
         summary = plain_summary(_child_text(node, {"description", "summary", "content", "encoded"}))
         date_text = _child_text(node, {"pubdate", "published", "updated", "date"})
         labels = [plain_text(child.text, 100) for child in node if _local(child.tag) in {"category", "subject"} and child.text]
+        publisher = next((child for child in node if _local(child.tag) == "source" and child.text), None)
+        publisher_name = plain_text(publisher.text, 100) if publisher is not None else ""
+        publisher_url = canonical_url(publisher.attrib.get("url", "")) if publisher is not None else ""
         output.append({
             "title": title, "url": link, "summary": summary,
             "published_at": _published(date_text),
-            "source": source["name"], "source_url": source["url"],
+            "source": publisher_name or source["name"],
+            "source_url": publisher_url or source["url"],
             "region": source.get("region", "India"),
             "topics": list(source.get("topics", [])) + labels[:4],
             "source_weight": float(source.get("weight", 1.0)),
