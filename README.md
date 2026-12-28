@@ -1,6 +1,6 @@
 # DeshPulse 🇮🇳
 
-**Fresh India news, in plain English.** DeshPulse gathers current public-interest headlines, ranks them with an editable profile, and keeps the original publisher link beside every story.
+**Fresh India news, in plain English.** DeshPulse gathers fresh India headlines and short feed notes, ranks them with an editable profile, and keeps publisher credits beside every story.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-dashboard-3178C6?logo=typescript&logoColor=white)
@@ -11,16 +11,16 @@
 
 ## What it does
 
-- Checks public sources every six hours for stories from the last 24 hours.
-- Uses open GDELT India coverage metadata to find current headlines and publisher links.
+- Checks an India-focused news RSS search every six hours for stories from the last 24 hours.
+- Keeps publisher names, headlines, short feed notes, and links to the original story.
 - Ranks stories against an editable JSON profile and shows why each one appeared.
-- Keeps short source notes concise and swaps a few formal phrases for everyday words. It does not invent story details.
+- Keeps source-provided notes concise and swaps a few formal phrases for everyday words. It does not invent story details.
 - Publishes current JSON to the dashboard, where each story links to its publisher.
 - Includes a Go tool for adding a briefing to a GitHub Actions job summary.
 
 ~~~mermaid
 flowchart LR
-  A[GDELT India metadata] --> C[Collect and deduplicate]
+  A[India news RSS] --> C[Collect and deduplicate]
   P[Editorial profile] --> D[Rank and balance]
   C --> D --> E[Plain English notes + source links]
   E --> F[Live dashboard]
@@ -49,7 +49,7 @@ To preview the site locally, run **npm install && npm run dev** from web/. The *
 
 ## Customize the sources and profile
 
-data/feeds.india.json contains the GDELT query. Add a source only after checking its feed and reuse terms. RSS sources can include name, url, region, topics, and weight. A GDELT source uses type set to gdelt, a query, and optional timespan and max_records.
+data/feeds.india.json contains the India-focused RSS search. Add a source only after checking its feed and reuse terms. RSS sources can include name, url, region, topics, and weight. The collector can also read GDELT metadata sources when an API is available.
 
 profiles/india-public-interest.json controls topics, keywords, exclusions, score threshold, and per-topic limits. Edit the profile to change what the briefing highlights.
 
@@ -63,7 +63,7 @@ deshpulse run \
   --markdown out/briefing.md
 ~~~
 
-GDELT returns article metadata and publisher URLs, not article text. DeshPulse includes visible GDELT attribution and a link to each publisher. The [GDELT terms](https://www.gdeltproject.org/about.html#termsofuse) allow dataset reuse and redistribution when the project is cited and linked. The article pages remain with their original publishers.
+DeshPulse uses Google News RSS for discovery, keeps the publisher credit and story link from each feed item, and does not fetch full article pages. Feed availability and coverage can vary. Check the linked publisher for the full report and context.
 
 ## Go workflow summary
 
@@ -77,7 +77,7 @@ If GITHUB_STEP_SUMMARY is set, the helper writes there. Otherwise, it prints Mar
 
 ## Privacy and source care
 
-- The collector requests only the feeds and API configured in data/feeds.india.json.
+- The collector requests only the feeds configured in data/feeds.india.json.
 - It does not fetch full publisher articles or store credentials.
 - Published briefing JSON is public because it is committed to this repository for GitHub Pages.
 - Respect each publisher’s feed terms and rate limits when adding sources. DeshPulse is independent and not affiliated with the listed sources.
