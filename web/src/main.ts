@@ -21,7 +21,7 @@ app.innerHTML = `<a class="skip" href="#stories">Skip to briefing</a>
     <header class="topbar"><a class="wordmark" href="#" aria-label="DeshPulse home"><span class="sun-mark" aria-hidden="true">✳</span><span>Desh<span class="pulse-word">Pulse</span></span></a><div class="edition"><span class="edition-dot"></span> INDIA · ENGLISH EDITION</div><a class="repo-link" href="https://github.com/praveendesk003-debug/deshpulse">Open source <span aria-hidden="true">↗</span></a></header>
     <main>
       <section class="intro"><div class="intro-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="sun-core">D</span></div>
-        <div class="intro-copy"><div class="eyebrow">THE COUNTRY, IN CONTEXT</div><h1>A wider view<br />of <em>India.</em></h1><p>Fresh public-interest headlines, with short English notes and a direct link to each publisher. The briefing refreshes every six hours.</p>
+        <div class="intro-copy"><div class="eyebrow">THE COUNTRY, IN CONTEXT</div><h1>A wider view<br />of <em>India.</em></h1><p>Fresh public-interest headlines and short feed notes, with publisher credits and links to the original stories. The briefing refreshes every six hours.</p>
           <div class="intro-actions"><button id="refresh-button" class="primary-action" type="button">↻ &nbsp; Refresh latest news</button><label class="text-action file-action" for="briefing-file">Load a briefing file <span aria-hidden="true">↗</span></label><input id="briefing-file" type="file" accept="application/json,.json" /></div>
           <p class="privacy-note"><span aria-hidden="true">◉</span> News is ranked by your open profile. Check each publisher link for full context.</p>
         </div>
@@ -33,7 +33,7 @@ app.innerHTML = `<a class="skip" href="#stories">Skip to briefing</a>
       </section>
       <section class="how"><div class="eyebrow">DESIGNED TO BE CLEAR</div><div class="how-grid"><div><span class="step-no">01</span><h3>Fresh throughout the day</h3><p>Public feeds are checked every six hours. Use Refresh latest news to load the newest published briefing.</p></div><div><span class="step-no">02</span><h3>Plain English at a glance</h3><p>Short source notes use everyday wording where possible and keep the original publisher one click away.</p></div><div><span class="step-no">03</span><h3>See how stories were picked</h3><p>Each story shows its topic, region, score, and the terms that matched the open profile.</p></div></div></section>
     </main>
-    <footer><a class="wordmark footer-mark" href="#"><span class="sun-mark" aria-hidden="true">✳</span>Desh<span class="pulse-word">Pulse</span></a><span>GDELT coverage metadata · publisher links</span><a href="https://github.com/praveendesk003-debug/deshpulse">Code, profiles & contribution guide ↗</a></footer>
+    <footer><a class="wordmark footer-mark" href="#"><span class="sun-mark" aria-hidden="true">✳</span>Desh<span class="pulse-word">Pulse</span></a><span>India news RSS · publisher credits</span><a href="https://github.com/praveendesk003-debug/deshpulse">Code, profiles & contribution guide ↗</a></footer>
   </div>`;
 
 const escapeHTML = (value: unknown): string => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]!));
