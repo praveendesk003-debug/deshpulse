@@ -26,6 +26,8 @@ jobs:
         with:
           node-version: "20"
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Build dashboard
         working-directory: web
         run: npm install && npm run build
@@ -42,3 +44,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
