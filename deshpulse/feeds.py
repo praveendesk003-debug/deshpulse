@@ -135,8 +135,8 @@ def parse_feed(xml_bytes: bytes, source: dict[str, Any]) -> list[dict[str, Any]]
         date_text = _child_text(node, {"pubdate", "published", "updated", "date"})
         labels = [plain_text(child.text, 100) for child in node if _local(child.tag) in {"category", "subject"} and child.text]
         publisher = next((child for child in node if _local(child.tag) == "source" and child.text), None)
-        # Google News RSS repeats each headline in its description; keep that as a headline only.
-        if publisher is not None and summary.casefold().startswith(title.casefold()):
+        # Google News RSS descriptions repeat headlines instead of providing a story summary.
+        if publisher is not None and "news.google.com" in urlsplit(source.get("url", "")).netloc.casefold():
             summary = ""
         publisher_name = plain_text(publisher.text, 100) if publisher is not None else ""
         publisher_url = canonical_url(publisher.attrib.get("url", "")) if publisher is not None else ""
