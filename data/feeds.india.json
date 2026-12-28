@@ -1,15 +1,12 @@
 {
   "language": "en",
-  "description": "Current English-language India coverage metadata from the GDELT project.",
+  "description": "Current English-language India news discovered through Google News RSS. Every item keeps its publisher name and story link.",
   "sources": [
     {
-      "name": "GDELT — India English coverage",
-      "type": "gdelt",
-      "query": "(India OR Indian OR Delhi OR Mumbai OR Bengaluru OR Chennai OR Kolkata OR Hyderabad OR Kashmir OR Kerala OR Punjab OR Gujarat OR Maharashtra OR Rajasthan OR Telangana OR Karnataka OR Bihar OR Assam OR Odisha OR ISRO OR RBI OR Parliament OR Supreme Court) sourcecountry:India sourcelang:English",
+      "name": "India news",
+      "url": "https://news.google.com/rss/search?q=India+when%3A1d&hl=en-IN&gl=IN&ceid=IN%3Aen",
       "region": "Across India",
       "topics": [],
-      "max_records": 200,
-      "timespan": "24h",
       "weight": 0.8
     }
   ]
