@@ -1,0 +1,34 @@
+{
+  "id": "india-public-interest",
+  "name": "India Public Interest",
+  "description": "A balanced English briefing across governance, the economy, climate, cities, science, and technology.",
+  "min_score": 18,
+  "per_topic_limit": 6,
+  "exclude_phrases": ["horoscope", "celebrity birthday", "sponsored post"],
+  "topics": {
+    "Governance": [
+      {"phrase": "Supreme Court", "weight": 6}, {"phrase": "High Court", "weight": 5},
+      {"phrase": "Parliament", "weight": 4}, {"phrase": "election", "weight": 4},
+      {"phrase": "policy", "weight": 3}, {"phrase": "government", "weight": 3},
+      {"phrase": "rights", "weight": 3}, {"phrase": "public service", "weight": 3}
+    ],
+    "Economy": [
+      {"phrase": "Reserve Bank of India", "weight": 6}, {"phrase": "RBI", "weight": 5},
+      {"phrase": "inflation", "weight": 4}, {"phrase": "jobs", "weight": 3},
+      {"phrase": "GST", "weight": 3}, {"phrase": "budget", "weight": 3},
+      {"phrase": "trade", "weight": 3}, {"phrase": "rupee", "weight": 3}
+    ],
+    "Climate & Cities": [
+      {"phrase": "heatwave", "weight": 5}, {"phrase": "monsoon", "weight": 4},
+      {"phrase": "air quality", "weight": 5}, {"phrase": "flood", "weight": 4},
+      {"phrase": "water", "weight": 2}, {"phrase": "public transport", "weight": 4},
+      {"phrase": "renewable energy", "weight": 4}
+    ],
+    "Science & Technology": [
+      {"phrase": "ISRO", "weight": 6}, {"phrase": "space mission", "weight": 5},
+      {"phrase": "artificial intelligence", "weight": 4}, {"phrase": "semiconductor", "weight": 4},
+      {"phrase": "research", "weight": 2}, {"phrase": "startup", "weight": 2},
+      {"phrase": "digital", "weight": 2}
+    ]
+  }
+}

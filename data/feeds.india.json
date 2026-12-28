@@ -1,0 +1,20 @@
+{
+  "language": "en",
+  "description": "Starter public RSS feeds. Review publisher terms and customize this list.",
+  "sources": [
+    {
+      "name": "The Indian Express — India",
+      "url": "https://indianexpress.com/section/india/feed/",
+      "region": "National",
+      "topics": ["Governance", "Society"],
+      "weight": 1.0
+    },
+    {
+      "name": "The Hindu — National",
+      "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+      "region": "National",
+      "topics": ["Governance", "Society"],
+      "weight": 1.0
+    }
+  ]
+}

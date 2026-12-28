@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deshpulse"
+version = "0.1.0"
+description = "Profile-driven English briefings from public feeds, with an India-first lens."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "DeshPulse contributors"}]
+keywords = ["india", "news", "rss", "briefing", "aggregator"]
+classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3", "Topic :: Internet :: WWW/HTTP :: Dynamic Content"]
+
+[project.scripts]
+deshpulse = "deshpulse.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["deshpulse*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
